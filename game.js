@@ -268,6 +268,18 @@ function drawGame() {
 if (shield < 0) {
     shield = 0;
 }
+if (shield > 0) {
+    shield -= 0.2;
+}
+
+if (shield < 0) {
+    shield = 0;
+}
+
+if (shield <= 20) {
+    document.getElementById("game-status").textContent =
+        "WARNING! SHIELD LOW!";
+}
     
  if (energy <= 0) {
         energy = 0;
