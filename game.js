@@ -49,3 +49,4 @@ document.addEventListener("keydown", function(event) {
 });
 // Phase 1 - Game controls completed
 // Phase 2 - Game controls completed
+// Phase 3 - Game mechanics development
