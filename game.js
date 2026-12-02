@@ -247,7 +247,7 @@ function drawGame() {
     ctx.fillStyle = "white";
     ctx.font = "16px Arial";
     ctx.fillText("LEVEL PROGRESS: " + currentLevel + " / 5", 450, 185);
-    ctx.fillStyle = "#00e5ff";
+    ctx.fillStyle = shield <= 20 ? "#ff4d6d" : "#00e5ff";
     ctx.font = "16px Arial";
     ctx.fillText("SHIELD: " + shield + "%", 450, 210);
     
@@ -262,7 +262,7 @@ function drawGame() {
   }
     energy -= 0.05;
     if (shield > 0) {
-    shield -= 0.02;
+    shield -= 0.2;
 }
 
 if (shield < 0) {
