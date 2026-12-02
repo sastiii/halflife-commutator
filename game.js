@@ -6,6 +6,7 @@ let angle = 0;
 let pulse = 0;
 let energy = 100;
 let shield = 100;
+let shieldBouns = 0;
 let combo = 0;
 let totalHits = 0;
 let bestCombo = 0;
@@ -250,6 +251,9 @@ function drawGame() {
     ctx.fillStyle = shield <= 20 ? "#ff4d6d" : "#00e5ff";
     ctx.font = "16px Arial";
     ctx.fillText("SHIELD: " + shield + "%", 450, 210);
+    ctx.fillStyle = "white";
+    ctx.font = "15px Arial";
+    ctx.fillText("SHIELD BONUS: " + shieldBouns, 450, 235);
     
     // Animation
     if (gameRunning) {
@@ -293,15 +297,18 @@ else if (shield <= 20) {
     else {
     energy += 0.1;
     shield += 0.1;
-
-if (shield > 100) {
-    shield = 100;
+    if (shield < 100) {
+    shieldBouns = Math.min( shieldBouns + 1, 100);
 }
+
+    if (shield > 100) {
+        shield = 100;
+    }
 
     if (energy > 100) {
         energy = 100;
     }
-  }
+}
 
     requestAnimationFrame(drawGame);
   }
