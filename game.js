@@ -13,7 +13,9 @@ let bestCombo = 0;
 let accuracy = 0;
 let totalMisses = 0;
 let score = 0;
+let targetHits = 0;
 let targetX =700;
+let target2Speed = 3;
 let targetspeed = 2;
 let targetHit = false;
 let gameOver = false;
@@ -146,8 +148,11 @@ function drawGame() {
     ctx.font = "18px Arial";
     ctx.textAlign = "left";
     ctx.fillText("SCORE: " + score, 30, 80);
+    ctx.fillStyle = "#ffbd45";
+    ctx.font = "16px Arial";
+    ctx.fillText("TARGET HITS: " + targetHits, 450, 260);
     ctx.fillText("COMBO: " + combo, 100, 65);
-    ctx.fillText("TOTAL HITS: " + totalHits, 100, 90);
+    
 
     // Target Object
     ctx.beginPath();
@@ -157,9 +162,7 @@ function drawGame() {
     ctx.shadowColor = "#ff4d6d";
     ctx.fill();
     ctx.shadowBlur = 0;
-
-
-
+    
     // Target Hit Detection
     if (gameRunning && !targetHit && targetX >= 690 && targetX <= 710) {
     combo++;
@@ -167,6 +170,7 @@ function drawGame() {
     bestCombo = combo;
  }
         totalHits++;
+        targetHits++;
         score += combo * 10;
     if (score >= 50) {
     levelComplete = true;
@@ -260,9 +264,14 @@ function drawGame() {
     angle += 0.01;
     score += 1;
     targetX += targetspeed;
+    targetX += target2Speed;
+
+if (targetX > 850 || targetX < 550) {
+    target2Speed *= -1;
+}
 
      if (targetX > 850 || targetX < 550) {
-    targetspeed *= -1;
+    target2Speed *= -1;
   }
     energy -= 0.05;
     if (shield > 0) {
@@ -324,7 +333,9 @@ else if (shield <= 20) {
         energy = 100;
         targetHit = false;
         targetX = 700;
-        targetSpeed = 2 + (currentLevel - 1) * 0.5;
+        targetX =600;
+        target2Speed = 3;
+        target2Speed = 2 + (currentLevel - 1) * 0.5;
 
         document.getElementById("game-status").textContent =
             "Level " + currentLevel + " Started!";
