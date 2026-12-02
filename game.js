@@ -279,6 +279,11 @@ if (shield < 0) {
   }
     else {
     energy += 0.1;
+    shield += 0.05;
+
+if (shield > 100) {
+    shield = 100;
+}
 
     if (energy > 100) {
         energy = 100;
