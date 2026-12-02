@@ -265,9 +265,6 @@ function drawGame() {
     shield -= 0.2;
 }
 
-if (shield < 0) {
-    shield = 0;
-}
 if (shield > 0) {
     shield -= 0.2;
 }
@@ -276,7 +273,11 @@ if (shield < 0) {
     shield = 0;
 }
 
-if (shield <= 20) {
+if (shield <= 0) {
+    document.getElementById("game-status").textContent =
+        "SHIELD DEPLETED!";
+}
+else if (shield <= 20) {
     document.getElementById("game-status").textContent =
         "WARNING! SHIELD LOW!";
 }
